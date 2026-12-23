@@ -26,9 +26,8 @@ News Intelligence is a full-stack application. A React dashboard calls a Django 
 13. [Docker Compose services](#docker-compose-services)
 14. [Troubleshooting](#troubleshooting)
 15. [Validation and current limits](#validation-and-current-limits)
-16. [GitHub publishing](#github-publishing)
-17. [Project structure](#project-structure)
-18. [Further documentation](#further-documentation)
+16. [Project structure](#project-structure)
+17. [Further documentation](#further-documentation)
 
 ## Features
 
