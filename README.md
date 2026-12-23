@@ -1,5 +1,7 @@
 # News Intelligence
 
+**Engineering portfolio:** distributed text analytics and event-driven ML with PySpark, Kafka, Django, React, Celery and Redis. The [architecture guide](docs/architecture.md) explains the pipeline; the [operations guide](docs/operations.md) describes how to reproduce it. Spark and Kafka runtime validation depends on local infrastructure; the validation section below distinguishes verified checks from pending runs.
+
 **Created by Yahya Bouchak**
 Local development project for BBC news ingestion, big data exploration, machine learning and live event processing.
 
@@ -476,17 +478,6 @@ More runbook notes are in [docs/operations.md](docs/operations.md).
 Validated during development: `docker compose config --quiet`, Django system checks and migrations, API smoke requests, Python EDA on 2,225 local corpus articles, and the frontend production build (`npm run build`). A Spark EDA run was attempted, but this execution sandbox denied Py4J's localhost socket bind (`Operation not permitted`); consequently the Spark EDA, distributed classifier and LDA could not be runtime-verified here. Run the Spark commands above on the host, where the Java gateway can bind local sockets. The Docker daemon must similarly be available to validate container health and execute an actual Kafka round trip.
 
 This repository is a development project, not a production deployment recipe. Before public hosting, add authentication/authorization, production settings and secret management, HTTPS, monitored persistent storage, a secured Kafka cluster, backups, and appropriate data-source licensing controls.
-
-## GitHub publishing
-
-The intended Git commit author is **Yahya Bouchak**. For a new GitHub repository, first create an empty repository under the account that should own the project. Then connect its HTTPS or SSH URL and push the `main` branch:
-
-```sh
-git remote add origin https://github.com/USERNAME/news-intelligence.git
-git push -u origin main
-```
-
-Replace `USERNAME` with the target GitHub account. Choose whether the remote should be public or private when creating it. GitHub authentication (browser/CLI credential helper or SSH key) must be configured locally. Review `git status` before pushing; `.env`, virtual environments, npm build output, SQLite DB, dataset, and model files are excluded by `.gitignore`.
 
 ## Project structure
 
